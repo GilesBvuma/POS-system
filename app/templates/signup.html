@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', sans-serif;
+    }
+    body {
+      background-color: #f2f2f2;
+    }
+
+    .container {
+
+      display: flex;
+      width: 100%;
+      height: 100vh;
+    }
+    .left-panel {
+      width: 50%;
+      background-image: url("{{ url_for('static', filename='download.jpeg') }}");
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+    .left-panel h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .left-panel h2 {
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+    .right-panel {
+      width: 50%;
+      background-color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+   .form-content {
+     max-width: 300px;
+     width: 100%;
+     text-align: center;
+    }
+
+   .form-content h2 {
+     margin-bottom: 20px;
+     color: #2e7d32;
+    }
+    .social-icons img {
+    width: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.1);
+    }
+    form input {
+  width: 100%;
+  padding: 10px 15px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  outline: none;
+}
+
+.btn {
+  background-color: #2e7d32;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 15px;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #1b5e20;
+}
+
+.white-btn {
+  width: 65%;
+  display: inline-block;
+  margin-top: 24px;
+  background-image: linear-gradient(to right, #00661b0f, #006310);
+  color: #333;
+  padding: 10px 0px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 75px;
+  transition: 0.5s;
+}
+
+.white-btn:hover {
+  color: #2e7d32;
+  backdrop-filter: blur(25px);
+  background : rgb(0,0,0,0.1);
+  box-shadow: 0px 0px 30px 20px rgb(0,0,0,0.1);
+}
+.sign-up-btn{
+   width: 85%;
+    margin-top: 24px;
+    padding: 10px 0;
+    background-image: linear-gradient(to right, #00661b, #ffffff11);
+    border: none;
+    border-radius: 75px;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    outline: transparent 3pxsolid;
+    transition : 0.5s;
+}
+.sign-up-btn:hover {
+  color: #2e7d32;
+  backdrop-filter: blur(25px);
+  background : rgb(0,0,0,0.1);
+  box-shadow: 0px 0px 30px 20px rgb(0,0,0,0.1);
+}
+ .sign-up-btn :focus {
+    outline: #0000008a 3px solid;
+  }
+
+
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="left-panel">
+    <div class="content">
+      <h1>Welcome to our POS system</h1>
+      <h2>If you already have an account please sign in  </h2>
+      <a href="{{ url_for('auth.login') }}" class="white-btn">SIGN IN</a>
+
+    </div>
+  </div>
+  <div class="right-panel">
+  <div class="form-content">
+      <h2>Create Account</h2>
+      <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/color/48/000000/facebook-new.png" alt="Facebook"></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Google"></a>
+          <a href="#"><img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn"></a>
+      </div>
+      <p class="or">or use your email for registration:</p>
+        <form method="POST">
+          <input type="text" name="username" placeholder="Username">
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button class="sign-up-btn"type="submit">Sign Up</button>
+        </form>
+  </div>
+</div> 
+</div>
+
+</body>
+</html>
